@@ -5,7 +5,7 @@
     import InputField from '../../Components/InputField.vue';
     import PrimaryBtn from '../../Components/PrimaryBtn.vue';
     import ErrorMessage from '../../Components/ErrorMessage.vue';
-import { useForm } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 
 
     const form = useForm({
@@ -23,10 +23,11 @@ import { useForm } from '@inertiajs/vue3';
 </script>
 
 <template>
+    <Head title=" | Register" />
     <Container class="max-w-md mx-auto mt-10">
         <div class="mb-8 text-center">
             <Title>Register new account</Title>
-            <p>Already have an account? <TextLink routeName="home" label="Login" />.
+            <p>Already have an account? <TextLink routeName="login" label="Login" />.
             </p>
         </div>
         <!-- Errors messages -->
