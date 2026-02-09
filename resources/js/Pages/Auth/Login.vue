@@ -5,9 +5,9 @@
     import InputField from '../../Components/InputField.vue';
     import PrimaryBtn from '../../Components/PrimaryBtn.vue';
     import ErrorMessage from '../../Components/ErrorMessage.vue';
-import { Head, useForm } from '@inertiajs/vue3';
-import CheckBox from '../../Components/CheckBox.vue';
-
+    import { Head, useForm } from '@inertiajs/vue3';
+    import CheckBox from '../../Components/CheckBox.vue';
+    import SessionMessage from '../../Components/SessionMessage.vue';
 
     const form = useForm({
         email: '',
@@ -15,6 +15,10 @@ import CheckBox from '../../Components/CheckBox.vue';
         remember: null,
 
     });
+
+    defineProps({
+        status: String,
+    })
 
     const submit = () =>{
         form.post(route('login'), {
@@ -33,6 +37,7 @@ import CheckBox from '../../Components/CheckBox.vue';
         </div>
         <!-- Errors messages -->
          <ErrorMessage :errors="form.errors" />
+         <SessionMessage :status="form.status" />
 
 
         <!-- Registration form will go here -->
@@ -42,7 +47,7 @@ import CheckBox from '../../Components/CheckBox.vue';
 
             <div class="flex items-center justify-between">
                 <CheckBox name="remember" v-model="form.remember">Remember me</CheckBox>
-                <TextLink routeName="home" label="Forgot your password?" />
+                <TextLink routeName="password.request" label="Forgot your password?" />
             </div>
 
         <div>
